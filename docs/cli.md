@@ -10,4 +10,6 @@ Run `python3 check.py <fixture.json>` from the repository or pass the absolute p
 
 The output contains a `findings` array. The negative fixture demonstrates `consumer_affected`.
 
+Use a JSON object for `consumers`. Each non-blank name maps to an array of non-blank operation strings. Use the same array shape for `removed_operations`. Repeated entries count once per consumer and matching is exact.
+
 Run `python3 scripts/benchmark.py` for 100 measured evaluator invocations against the checked-in negative fixture after one warm-up. Results are machine-specific. See R12 before comparing performance across systems.
