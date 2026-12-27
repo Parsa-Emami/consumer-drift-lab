@@ -21,7 +21,15 @@ python3 check.py examples/finding.json
 python3 -m unittest discover -s tests -v
 ```
 
-The second command deliberately exits with status 1 and reports `consumer_affected`.
+The finding fixture deliberately exits with status 1 and reports `consumer_affected`.
+
+To compare two local OpenAPI snapshots against a synthetic Pact, run the following command.
+
+```sh
+python3 check.py examples/baseline.json --candidate examples/candidate.json --pact examples/web.pact.json
+```
+
+The example exits with status 1. The `web` consumer expects an integer `id` in the 200 response, but the candidate declares a string. The removed 404 response has no matching Pact, so its consumer impact is unknown. See the [supported JSON subset](docs/cli.md#local-release-report).
 
 - [CLI contract and examples](docs/cli.md)
 - [Architecture](docs/architecture.md) and [threat model](docs/threat-model.md)

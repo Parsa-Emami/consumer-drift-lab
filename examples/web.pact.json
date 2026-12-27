@@ -1,0 +1,12 @@
+{
+  "consumer": {"name": "web"},
+  "provider": {"name": "orders"},
+  "metadata": {"pactSpecification": {"version": "3.0.0"}},
+  "interactions": [
+    {
+      "description": "Read an order",
+      "request": {"method": "GET", "path": "/orders"},
+      "response": {"status": 200, "body": {"id": 42}}
+    }
+  ]
+}
